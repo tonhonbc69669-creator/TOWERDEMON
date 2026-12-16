@@ -1,0 +1,20 @@
+# Local test and editor artifacts
+inline-1.js
+inline-check.js
+inline*.js
+
+# Repair and patch utility scripts
+clean*.js
+fix*.js
+exp.js
+temp.js
+upgrade.js
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local environment files
+.env
+.env.*
