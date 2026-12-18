@@ -1,0 +1,78 @@
+/* Moonlit keep */
+body{background:linear-gradient(#030716b8,#040617eb),url(spire.webp) center top/cover fixed}
+#app{background:#0a0e1d;border-color:#98704566}
+#screen-title{--view:clamp(224px,41svh,490px);padding-bottom:32px;background:#080d1b}
+#screen-title .title-bg{top:0;bottom:auto;height:calc(var(--view) + 55px);background:url(spire.webp) center top/cover;animation:none;transform:translateX(var(--far,0px)) scale(1.035)}
+#screen-title .title-vignette{background:linear-gradient(transparent calc(var(--view) - 60px),#080d1b calc(var(--view) + 49px))}
+#screen-title .brand{padding:calc(var(--view) - 6px) 0 14px}
+.brand h1{font:900 clamp(35px,10vw,52px)/1.4 Tahoma,sans-serif;color:#ffdc92;margin:0;text-shadow:0 2px #864522,0 4px 12px #000}
+#screen-title .brand p{color:#cbd3e8;margin:8px 0 0}
+#screen-title .brand .eyebrow{color:#edbd71;font:700 11px Georgia;letter-spacing:3px;margin:3px 0 13px}
+#title-buttons-new,#btn-install-pwa{max-width:410px;margin:auto}
+#screen-title .btn,.hub-actions>.btn,#screen-combat .btn{border-radius:6px;border:1px solid #907143;background:linear-gradient(#25314b,#101528);box-shadow:inset 0 0 0 3px #090c18,inset 0 0 0 4px #edc37833,0 4px 8px #02030b66;color:#ffe4b5;transition:transform .12s,filter .15s}
+:is(#screen-title,.hub-actions,#screen-combat) .btn:is(.primary,#btn-play-card:enabled){background:linear-gradient(#ac3541,#67162e);border-color:#ffc96d;color:#fff1cd}
+.btn:enabled:active{transform:scale(.967);filter:brightness(1.3)}
+.hpbar-wrap{height:16px;border:1px solid #bc9660;border-radius:5px;background:#160e19;box-shadow:0 1px 3px #000}
+.hpbar{background:linear-gradient(#fc7d70,#b62040 50%,#861832 55%,#cc3040)}
+#combat-allies .hpbar{background:linear-gradient(#7cd9c4,#148582 50%,#08545c 55%,#13827a)}
+.hpbar-label{font:bold 11px/1 Arial;text-shadow:0 1px 2px black,0 0 3px #000}
+.card.selected{transform:translateY(-3px);box-shadow:0 0 0 1px #ffc972,0 0 15px #f2a03266}
+.card{transition:transform .16s}
+.sprite,.relic{background:url(atlas.webp) 0 0/400% 400% no-repeat;display:inline-block;aspect-ratio:1}
+.relic{width:1.6em;vertical-align:middle;background-position-y:100%;margin-right:6px}
+.swords{background-position-x:100%}.chest{background-position-x:66.667%}.blue{background-position-x:33.333%}
+#screen-title>.vista.vista,.arena{position:relative;isolation:isolate;overflow:hidden;pointer-events:none;height:clamp(90px,16svh,152px);border-radius:8px;background:linear-gradient(#07132944,#04081588),url(spire.webp) 50% 39%/cover}
+#screen-title>.vista.vista{position:absolute;inset:0 0 auto;height:calc(var(--view) + 37px);z-index:2;background:none;--base:39px;--size:clamp(96px,16svh,164px)}
+.vista::after{content:"";position:absolute;inset:auto 0 0;height:39px;background:linear-gradient(transparent,#080d1b)}
+.arena{--base:13px;--size:clamp(77px,14svh,137px);border:1px solid #997246}
+.tile,.walk{position:absolute;bottom:var(--base);background:url(tiles.webp) 0 100%/200% 200% no-repeat;width:var(--size);aspect-ratio:1}
+.tree{left:-5%;width:calc(var(--size)*1.6);translate:var(--near,0px) 0;filter:brightness(.62)}
+.arch{right:-4%;width:calc(var(--size)*1.45);background-position:100% 100%;translate:var(--mid,0px) 0}
+.wall{width:64px;right:0;background-position:100% 0}
+.arena .arch{display:none}
+.walk{width:64px;bottom:calc(var(--base) - 63px);background-position:0 0}
+.actor,.spark{position:absolute;bottom:var(--base);width:var(--size);left:26%;translate:-50% 0;filter:drop-shadow(0 2px 3px #000)}
+.foe{left:74%;background-position-y:33.333%}
+.actor img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.actor{aspect-ratio:1;animation:breathe 2.6s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes breathe{to{scale:1 1.035}}
+.actor.dead{opacity:.35;filter:grayscale(1)}
+.spark{background-position-y:66.667%;opacity:0}
+.float{position:absolute;top:6%;translate:-50%;color:#ffdd97;font:900 23px Georgia;text-shadow:0 2px 2px black,0 0 5px black}
+#combat-enemies .combatant,#combat-allies .combatant,#coop-enemy .combatant{padding:5px 9px;margin:4px 0;background:#11192bde;border-color:#856a495e}
+#screen-combat .battle-sticky-top>.divider{display:none}
+@media(prefers-reduced-motion:reduce){.actor,.title-embers span,.hub-embers span,.hub-bg,.hub-mist,.dice,.screen{animation:none!important}.card.selected{transform:none}}
+#screen-title>.vista.vista{position:absolute!important;z-index:2!important}
+#overlay-click-start{backdrop-filter:none!important;background:transparent!important;align-items:flex-start;padding-top:calc(clamp(224px,41svh,490px) + 125px)}
+#overlay-click-start .overlay-card{background:linear-gradient(#263554,#0f162a)!important;border:1px solid #c39453!important;box-shadow:inset 0 0 0 4px #0e1524,0 0 28px #ef932824!important;width:min(350px,90%);padding:17px}
+#overlay-click-start h2{font:700 18px Tahoma,sans-serif;animation:none!important}
+#overlay-click-start.active~#screen-title>:is(#title-buttons-new,#title-orb-returning,.small-text,#btn-install-pwa),#overlay-click-start.active~#screen-title .brand p:last-child{visibility:hidden}
+#screen-title .btn:disabled,#screen-combat .btn:disabled{opacity:.64}
+#screen-combat .name-row{gap:6px;overflow-wrap:anywhere}
+#screen-combat:has(.rolling,.dead) :is(.btn,.back,.card,#combat-weapon-slot){pointer-events:none}
+#screen-combat .rolling{box-shadow:0 0 25px #ffc36077}
+.arena .foe:not(.sprite){mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 100%)}
+.arena .foe img{object-position:center}
+@media(max-height:740px){
+ #screen-combat .dice{height:42px;width:42px;font-size:19px;margin:5px auto}
+ #screen-combat .log{height:62px;margin:5px 0;padding:5px}
+ #screen-combat .btn{padding:7px 4px;font-size:13px}
+ #screen-combat .topbar{min-height:36px;padding:5px}
+ #screen-combat .battle-sticky-top{padding:0}
+ #screen-combat .combatant{margin:2px auto;padding:3px 6px}
+}
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+ .vista .tree{animation:sway 7s ease-in-out infinite alternate}
+ .vista .arch{animation:sway 13s ease-in-out infinite alternate-reverse}
+ @keyframes sway{from{transform:translateX(-6px)}to{transform:translateX(5px)}}
+}
+@media(max-height:470px){#overlay-click-start{padding-top:0;align-items:center;background:#0007!important}}
+#combat-weapon-slot .weapon-slot-btn:disabled{color:#b3bcd3;opacity:.85;background:#111729}
+@media(max-height:620px){
+ #screen-combat #dice-display{float:left;margin:6px 9px 0 0}
+ #screen-combat .log{height:58px;overflow:auto}
+ #screen-combat #combat-weapon-slot{clear:both}
+ #screen-combat #combat-chance{font-size:10px}
+ #screen-combat #btn-heal-action,#screen-combat #btn-play-card{font-size:12px;line-height:1.3;min-height:44px;margin:3px 0}
+}
+
