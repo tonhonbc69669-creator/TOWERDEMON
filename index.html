@@ -623,9 +623,10 @@ input[type=text],textarea,select{font-size:16px;}
 #rotate-device-overlay h2{color:var(--gold);font-size:22px;margin-bottom:8px;}
 #rotate-device-overlay p{color:var(--text-dim);margin:0;}
 @keyframes rotateHint{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-90deg);}}
-@media (orientation:landscape) and (max-height:600px){
+@media (orientation:landscape) and (max-height:500px) and (hover:none) and (pointer:coarse){
   #rotate-device-overlay{display:flex;}
 }
+#rotate-device-overlay.dismissed{display:none!important;}
 @media (hover:hover){
   .btn:hover,.card:hover,.slot:hover,.friend-row:hover{filter:brightness(1.06);transform:translateY(-1px);}
 }
@@ -708,15 +709,16 @@ equipment-grid .slot>div:last-child{max-width:100%;overflow:hidden;text-overflow
   <div>
     <div class="rotate-phone">📱</div>
     <h2>โปรดหมุนโทรศัพท์เป็นแนวตั้ง</h2>
-    <p>เกมรองรับการเล่นในแนวตั้งเท่านั้น</p>
+    <p>แนะนำให้เล่นในแนวตั้งเพื่อประสบการณ์ที่ดีที่สุด</p>
+    <button class="btn ghost" style="margin-top:16px;width:auto;padding:8px 18px;font-size:13px;" onclick="document.getElementById('rotate-device-overlay').classList.add('dismissed')">เล่นต่อในแนวนอน</button>
   </div>
 </div>
 <div id="app">
 
   <div class="overlay active" id="overlay-click-start" onclick="this.classList.remove('active');" style="z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(4px);cursor:pointer;">
     <div class="overlay-card center" style="background:transparent;box-shadow:none;border:none;">
-      <h2 style="color:var(--gold);animation:pulse 2s infinite;">แตะหน้าจอเพื่อเริ่มเกม</h2>
-      <p class="small-text">(Tap anywhere to start)</p>
+      <h2 style="color:var(--gold);animation:pulse 2s infinite;">แตะหรือคลิกหน้าจอเพื่อเริ่มเกม</h2>
+      <p class="small-text">(Tap or click anywhere to start)</p>
     </div>
   </div>
 
@@ -5315,7 +5317,8 @@ const ReportModal = {
 };
 
 window.addEventListener('DOMContentLoaded', ()=>{
-  if(screen.orientation && typeof screen.orientation.lock==='function'){
+  const isTouchMobile = window.matchMedia && window.matchMedia('(hover:none) and (pointer:coarse)').matches;
+  if(isTouchMobile && screen.orientation && typeof screen.orientation.lock==='function'){
     screen.orientation.lock('portrait').catch(()=>{});
   }
   PWA.init();
